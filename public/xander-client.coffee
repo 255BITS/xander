@@ -333,9 +333,10 @@ class XanderClient
   useVariant : (choices, variantType) ->
     @xanderIOVariants = choices
     @variantType = variantType
-    $ =>
+    applyVariants = =>
       @updateVariant()
       @callAnalytics()
+    if $.isReady then applyVariants() else $(applyVariants)
 
   # Json stringify from http://stackoverflow.com/questions/5093582/json-is-undefined-error-in-ie-only
   stringify : (obj, force=false) ->
